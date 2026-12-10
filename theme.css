@@ -1,0 +1,224 @@
+/* ============================================================
+   Evergruv — an Obsidian theme
+   ------------------------------------------------------------
+   A port of the "evergruv" VS Code theme by Georg Lauterbach
+   (MIT, https://github.com/georglauterbach/evergruv).
+
+   Dark variant  = Gruvbox Material
+   Light variant = Everforest
+
+   Built for Obsidian 1.x's primitive color layer:
+   --color-base-*   neutral ramp  (00 = surface  …  100 = text)
+   --color-*        extended colors (syntax, callouts, canvas…)
+   --accent-h/s/l   the accent (buttons, toggles, checkboxes)
+   Everything else in the app is derived from these, so setting
+   them here themes the whole UI. A few semantic variables are
+   overridden below where evergruv deliberately deviates
+   (blue links/caret, code-block background, selection, …).
+   ============================================================ */
+
+/* ============================================================
+   DARK — Gruvbox Material
+   ============================================================ */
+.theme-dark {
+	/* ---- neutral base ramp (by Obsidian role) ---- */
+	--color-base-00: #1d2021;	/* editor / primary surface            */
+	--color-base-05: #191b1c;
+	--color-base-10: #222526;	/* primary-alt (code area, surfaces)   */
+	--color-base-20: #141617;	/* sidebar / panel / status bar        */
+	--color-base-25: #222526;	/* form fields                         */
+	--color-base-30: #2e2d29;	/* borders                             */
+	--color-base-35: #3c3936;	/* border hover                        */
+	--color-base-40: #4d4a45;	/* border focus                        */
+	--color-base-50: #665c54;	/* faint text / icons                  */
+	--color-base-60: #7c6f64;
+	--color-base-70: #928374;	/* muted text                          */
+	--color-base-100: #ddc7a1;	/* normal text                         */
+
+	/* ---- extended colors (evergruv dark palette) ---- */
+	--color-red: #ea6962;	--color-red-rgb: 234, 105, 98;
+	--color-orange: #e78a4e;	--color-orange-rgb: 231, 138, 78;
+	--color-yellow: #d8a657;	--color-yellow-rgb: 216, 166, 87;
+	--color-green: #a9b665;	--color-green-rgb: 169, 182, 101;
+	--color-cyan: #89b482;	--color-cyan-rgb: 137, 180, 130;
+	--color-blue: #7daea3;	--color-blue-rgb: 125, 174, 163;
+	--color-purple: #d3869b;	--color-purple-rgb: 211, 134, 155;
+	--color-pink: #d3869b;	--color-pink-rgb: 211, 134, 155;
+
+	/* ---- accent: evergruv yellow #d8a657 ---- */
+	--accent-h: 37;
+	--accent-s: 62%;
+	--accent-l: 59%;
+
+	/* ---- text on accent (dark text on the yellow accent) ---- */
+	--text-on-accent: #1d2021;
+	--text-on-accent-inverted: #f5f5f2;
+
+	/* ---- selection: warm tan, like evergruv's selection ---- */
+	--text-selection: #ddc7a140;
+
+	/* ---- code & syntax (evergruv token mapping) ---- */
+	--code-background: #141617;
+	--code-normal: var(--text-normal);		/* plain text / variables */
+	--code-comment: #655f51;
+	--code-function: var(--color-green);	/* functions, methods     */
+	--code-keyword: var(--color-red);
+	--code-operator: var(--color-orange);
+	--code-important: var(--color-orange);	/* regex / important    */
+	--code-string: var(--color-yellow);
+	--code-value: var(--text-normal);		/* numbers, constants    */
+	--code-tag: var(--text-normal);
+	--code-property: var(--text-normal);
+	--code-punctuation: var(--text-normal);
+
+	/* ---- markdown headings (evergruv heading ramp) ---- */
+	--h1-color: #ea6962;
+	--h2-color: #e78a4e;
+	--h3-color: #d8a657;
+	--h4-color: #a9b665;
+	--h5-color: #7daea3;
+	--h6-color: #d3869b;
+
+	/* ---- links & caret: evergruv blue (distinct from accent) ---- */
+	--link-color: #7daea3;
+	--link-color-hover: #89b482;
+	--link-external-color: #7daea3;
+	--link-external-color-hover: #89b482;
+	--caret-color: #7daea3;
+
+	/* ---- hover tint: evergruv's subtle yellow list hover ---- */
+	--background-modifier-hover: #d8a65710;
+
+	/* ---- focus border: evergruv's yellow focus ring ---- */
+	--background-modifier-border-focus: #d8a657;
+
+	/* ---- scrollbars: tan thumb, yellow when active ---- */
+	--scrollbar-thumb-bg: #ddc7a140;
+	--scrollbar-active-thumb-bg: #d8a65760;
+
+	/* ---- modals / popovers: darker surface, yellow border ----
+	   (also drives settings, quick switcher, suggestion boxes) */
+	--modal-background: #141617;
+	--modal-border-color: #d8a65780;
+	--suggestion-background: #141617;
+	--prompt-background: #141617;
+
+	/* ---- blockquote: code-panel background (border already accent) ---- */
+	--blockquote-background-color: #141617;
+
+	/* ---- indentation guides: warm tan ---- */
+	--indentation-guide-color: #ddc7a133;
+	--indentation-guide-color-active: #ddc7a166;
+
+	/* ---- tabs: inactive dimmed tan, active full foreground ---- */
+	--tab-text-color: #92856d;
+	--tab-text-color-active: #ddc7a1;
+	--tab-text-color-focused: #ddc7a1;
+	--tab-text-color-focused-active: #ddc7a1;
+
+	/* ---- misc ---- */
+	--callout-quote: #928374;
+}
+
+/* ============================================================
+   LIGHT — Everforest
+   ============================================================ */
+.theme-light {
+	/* ---- neutral base ramp (by Obsidian role) ---- */
+	--color-base-00: #f5f5f2;	/* editor / primary surface            */
+	--color-base-05: #f0efe9;	/* secondary-alt                         */
+	--color-base-10: #efede7;	/* primary-alt (code area, surfaces)   */
+	--color-base-20: #ebebe4;	/* sidebar / panel / status bar        */
+	--color-base-25: #f0efe9;	/* form fields                         */
+	--color-base-30: #d5d6d6;	/* borders                             */
+	--color-base-35: #c2c4c4;	/* border hover                        */
+	--color-base-40: #a4a9ac;	/* border focus                        */
+	--color-base-50: #b7bcbd;	/* faint text / icons                  */
+	--color-base-60: #9da6aa;
+	--color-base-70: #8d969a;	/* muted text                          */
+	--color-base-100: #505d65;	/* normal text                         */
+
+	/* ---- extended colors (evergruv light palette) ---- */
+	--color-red: #f85552;	--color-red-rgb: 248, 85, 82;
+	--color-orange: #f57d26;	--color-orange-rgb: 245, 125, 38;
+	--color-yellow: #d69a00;	--color-yellow-rgb: 214, 154, 0;
+	--color-green: #8da101;	--color-green-rgb: 141, 161, 1;
+	--color-cyan: #35a77c;	--color-cyan-rgb: 53, 167, 124;
+	--color-blue: #3a94c5;	--color-blue-rgb: 58, 148, 197;
+	--color-purple: #df69ba;	--color-purple-rgb: 223, 105, 186;
+	--color-pink: #df69ba;	--color-pink-rgb: 223, 105, 186;
+
+	/* ---- accent: evergruv green #8da101 ---- */
+	--accent-h: 67;
+	--accent-s: 99%;
+	--accent-l: 32%;
+
+	/* ---- text on accent (light text on the green accent) ---- */
+	--text-on-accent: #ebebe4;
+	--text-on-accent-inverted: #505d65;
+
+	/* ---- selection: muted slate, like evergruv's selection ---- */
+	--text-selection: #505d6540;
+
+	/* ---- code & syntax (evergruv token mapping) ---- */
+	--code-background: #ebebe4;
+	--code-normal: var(--text-normal);		/* plain text / variables */
+	--code-comment: #8d969a;
+	--code-function: var(--color-green);	/* functions, methods     */
+	--code-keyword: var(--color-red);
+	--code-operator: var(--color-orange);
+	--code-important: var(--color-orange);	/* regex / important    */
+	--code-string: var(--color-yellow);
+	--code-value: var(--text-normal);		/* numbers, constants    */
+	--code-tag: var(--text-normal);
+	--code-property: var(--text-normal);
+	--code-punctuation: var(--text-normal);
+
+	/* ---- markdown headings (evergruv heading ramp) ---- */
+	--h1-color: #f85552;
+	--h2-color: #f57d26;
+	--h3-color: #d69a00;
+	--h4-color: #8da101;
+	--h5-color: #3a94c5;
+	--h6-color: #df69ba;
+
+	/* ---- links & caret: evergruv blue (distinct from accent) ---- */
+	--link-color: #3a94c5;
+	--link-color-hover: #35a77c;
+	--link-external-color: #3a94c5;
+	--link-external-color-hover: #35a77c;
+	--caret-color: #3a94c5;
+
+	/* ---- hover tint: evergruv's subtle green list hover ---- */
+	--background-modifier-hover: #8da10120;
+
+	/* ---- focus border: evergruv's green focus ring ---- */
+	--background-modifier-border-focus: #8da101;
+
+	/* ---- scrollbars: slate thumb, green when active ---- */
+	--scrollbar-thumb-bg: #505d6540;
+	--scrollbar-active-thumb-bg: #8da10160;
+
+	/* ---- modals / popovers: sidebar surface, green border ----
+	   (also drives settings, quick switcher, suggestion boxes) */
+	--modal-background: #ebebe4;
+	--modal-border-color: #8da10180;
+	--suggestion-background: #ebebe4;
+	--prompt-background: #ebebe4;
+
+	/* ---- blockquote: sidebar background (border already accent) ---- */
+	--blockquote-background-color: #ebebe4;
+
+	/* ---- indentation guides: slate ---- */
+	--indentation-guide-color: #505d6533;
+	--indentation-guide-color-active: #505d6566;
+
+	/* ---- tabs: inactive dimmed slate, active full foreground ---- */
+	--tab-text-color: #8a939a;
+	--tab-text-color-active: #505d65;
+	--tab-text-color-focused: #505d65;
+	--tab-text-color-focused-active: #505d65;
+
+	/* ---- misc ---- */
+	--callout-quote: #8d969a;
+}

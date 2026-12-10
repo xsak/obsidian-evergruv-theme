@@ -1,0 +1,8 @@
+{
+  "name": "Evergruv",
+  "version": "1.0.0",
+  "minAppVersion": "1.6.0",
+  "description": "An Obsidian port of the evergruv VS Code theme. Dark = Gruvbox Material, Light = Everforest.",
+  "author": "Akos Keresztes",
+  "authorUrl": "https://github.com/georglauterbach/evergruv"
+}
