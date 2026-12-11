@@ -71,9 +71,7 @@ body {
 ## Thanks
 
 This theme exists because of the original **evergruv** palette by
-[Georg Lauterbach](https://github.com/georglauterbach) — thank you, Georg, for
-sharing such a refined take on Gruvbox Material and Everforest, and for
-documenting the colors so well that porting them was straightforward.
+[Georg Lauterbach](https://github.com/georglauterbach)
 
 If you enjoy this port, the best ways to appreciate the original work:
 
@@ -88,3 +86,4 @@ evergruv itself builds on the work of [Sainnhe Park](https://github.com/sainnhe)
 he also accepts [sponsors](https://github.com/sponsors/sainnhe).
 
 This Obsidian port is licensed under the MIT License; see [LICENSE](LICENSE).
+
